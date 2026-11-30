@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { legalPages, site } from "@/lib/content";
-import { metiers, prestations } from "@/lib/pages";
+import { metiers, prestations, zones } from "@/lib/pages";
 
 // Liens du pied de page : présents sur toutes les pages, ils relient chaque page dédiée à toutes les autres.
 const colonnes = [
@@ -11,6 +11,7 @@ const colonnes = [
     liens: [
       { href: "/", label: "Accueil" },
       { href: "/realisations", label: "Réalisations" },
+      ...zones.map((l) => ({ href: `/${l.slug}`, label: l.label })),
       ...legalPages,
     ],
   },

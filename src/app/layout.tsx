@@ -40,7 +40,7 @@ const jsonLd = {
   url: site.url,
   email: site.email,
   ...(site.photo ? { image: `${site.url}${site.photo}` } : {}),
-  areaServed: ["Hauts-de-France", "Île-de-France"],
+  areaServed: ["Oise", "Hauts-de-France", "Île-de-France"],
   founder: { "@type": "Person", name: site.name, jobTitle: site.role },
 };
 

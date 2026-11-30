@@ -1,14 +1,14 @@
 import { projects } from "./content";
 
 /*
-  Pages dédiées : une par métier et une par prestation. Chacune répond à une recherche précise
+  Pages dédiées : une par métier, une par prestation, et une page locale. Chacune répond à une recherche précise
   (« création site internet artisan », « refonte site internet ») que la page d'accueil seule ne peut pas couvrir.
   Mêmes règles que le reste du site : aucun prix, aucun chiffre non mesuré, aucun témoignage inventé,
   tournures neutres sans « je » ni « nous » (voir PRODUCT.md). Textes à relire avant mise en ligne.
 */
 export type Landing = {
   slug: string;
-  kind: "metier" | "prestation";
+  kind: "metier" | "prestation" | "zone"; // zone : page locale, liée depuis le pied de page
   label: string; // libellé court : pied de page, fil d'Ariane, liens
   title: string; // balise <title>, sans la marque
   description: string; // meta description
@@ -503,10 +503,68 @@ export const landings: Landing[] = [
       },
     ],
   },
+  {
+    slug: "creation-site-internet-oise",
+    kind: "zone",
+    label: "Site internet dans l'Oise",
+    title: "Création de site internet dans l'Oise (60)",
+    description:
+      "Création de site internet dans l'Oise : Compiègne, Clermont, Beauvais, Senlis, Creil. Artisans, commerces, TPE, associations et mairies. Devis gratuit.",
+    h1: "Création de site internet dans l'Oise.",
+    intro:
+      "RD-Solutions est installé à Blincourt, entre Clermont et Compiègne, et crée les sites des artisans, commerces, TPE, associations et mairies du département. Une seule personne s'en occupe, du devis à la maintenance.",
+    pointsTitle: "Ce qu'un site doit faire pour une activité de l'Oise",
+    points: [
+      {
+        title: "Dire où vous intervenez",
+        text: "Compiègne, Clermont, Beauvais, Senlis, Creil ou seulement les villages autour : les communes que vous desservez sont écrites en toutes lettres, pour vos clients comme pour Google.",
+      },
+      {
+        title: "Compléter la fiche Google",
+        text: "Sur une recherche avec une commune, la carte s'affiche souvent en premier. La fiche et le site donnent les mêmes horaires, la même zone et les mêmes coordonnées, et renvoient l'un vers l'autre.",
+      },
+      {
+        title: "Couvrir aussi les départements voisins",
+        text: "Beaucoup d'activités de l'Oise travaillent aussi dans la Somme, l'Aisne, le Val-d'Oise ou la Seine-et-Marne. Le site le précise, sans empiler des pages identiques ville par ville.",
+      },
+      {
+        title: "Répondre dans les mots du client",
+        text: "« Couvreur Clermont », « coiffeur Compiègne » : on cherche un métier et un lieu. Les titres et les textes suivent ces recherches plutôt qu'un slogan.",
+      },
+    ],
+    included: [
+      "Pages prestations, zone d'intervention et contact",
+      "Fiche Google reliée au site à la mise en ligne",
+      "Nom de domaine, hébergement et formulaire branchés",
+      "Un seul interlocuteur, basé dans l'Oise",
+    ],
+    projectsTitle: "Sites livrés",
+    projectsIntro: "Deux projets clients en ligne, à ouvrir et à tester.",
+    projects: ["secur-feu", "save-toiture"],
+    faq: [
+      {
+        q: "Quelles communes de l'Oise sont concernées ?",
+        a: "Tout le département : Compiègne, Clermont, Beauvais, Senlis, Creil, Pont-Sainte-Maxence, Noyon, Crépy-en-Valois, Méru, Chantilly et les communes rurales. RD-Solutions travaille aussi dans le reste des Hauts-de-France, en Île-de-France et à distance.",
+      },
+      {
+        q: "Faut-il se déplacer pour lancer le projet ?",
+        a: "Non. Tout peut se faire par email ou en visio : le cadrage, la maquette, vos retours et la mise en ligne.",
+      },
+      {
+        q: "Le site sera-t-il premier sur Google dans ma ville ?",
+        a: "Personne ne peut honnêtement le garantir. Des pages rapides, des textes qui nomment vos prestations et vos communes, et une fiche Google bien tenue donnent les meilleures chances.",
+      },
+      {
+        q: "Combien coûte un site internet dans l'Oise ?",
+        a: "Cela dépend du nombre de pages, des fonctions voulues et des contenus à préparer. Le prix est annoncé dans un devis gratuit, avant de commencer, avec ce qui est inclus.",
+      },
+    ],
+  },
 ];
 
 export const metiers = landings.filter((l) => l.kind === "metier");
 export const prestations = landings.filter((l) => l.kind === "prestation");
+export const zones = landings.filter((l) => l.kind === "zone");
 
 export const getLanding = (slug: string) => landings.find((l) => l.slug === slug);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

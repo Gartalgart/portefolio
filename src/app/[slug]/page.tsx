@@ -6,11 +6,11 @@ import Faq from "@/components/Faq";
 import PageShell, { Breadcrumb } from "@/components/PageShell";
 import ProjectGrid from "@/components/ProjectGrid";
 import { quoteHref } from "@/lib/content";
-import { getLanding, landingProjects, landings } from "@/lib/pages";
+import { getLanding, landingProjects, landings, metiers } from "@/lib/pages";
 import { pageMetadata } from "@/lib/seo";
 
 /*
-  Page dédiée à un métier ou à une prestation (liste et textes dans src/lib/pages.ts).
+  Page dédiée à un métier, à une prestation ou à une zone (liste et textes dans src/lib/pages.ts).
   Toutes les adresses sont connues à la compilation : une autre adresse répond « page introuvable ».
 */
 type Props = { params: Promise<{ slug: string }> };
@@ -34,7 +34,8 @@ export default async function LandingPage({ params }: Props) {
   ];
   const exemples = landingProjects(l);
   // « Voir aussi » : les autres pages de la même famille (métiers entre eux, prestations entre elles).
-  const voisines = landings.filter((o) => o.kind === l.kind && o.slug !== l.slug);
+  // Une page locale n'a pas de voisine : elle renvoie vers les pages métiers.
+  const voisines = l.kind === "zone" ? metiers : landings.filter((o) => o.kind === l.kind && o.slug !== l.slug);
 
   return (
     <PageShell crumbs={crumbs}>
@@ -118,7 +119,7 @@ export default async function LandingPage({ params }: Props) {
 
       <nav aria-labelledby="voisines-titre" className="mx-auto max-w-[1296px] px-5 pb-20 md:px-12 md:pb-32">
         <h2 id="voisines-titre" className="titre text-2xl">
-          {l.kind === "metier" ? "Pour d'autres activités" : "Les autres prestations"}
+          {{ metier: "Pour d'autres activités", prestation: "Les autres prestations", zone: "Selon votre activité" }[l.kind]}
         </h2>
         <ul className="mt-4 flex flex-wrap gap-x-8 border-t border-filet pt-3">
           {voisines.map((o) => (
