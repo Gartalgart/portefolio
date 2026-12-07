@@ -4,13 +4,13 @@ import { legal, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: `Confidentialité — ${site.brand}`,
-  description: "Quelles données le formulaire de contact collecte, pourquoi, combien de temps, et vos droits.",
+  description: "Quelles données le formulaire de contact et la prospection par e-mail utilisent, pourquoi, combien de temps, et vos droits.",
   alternates: { canonical: "/confidentialite" },
 };
 
 export default function Confidentialite() {
   return (
-    <LegalPage title="Confidentialité" intro="Ce site collecte le strict nécessaire pour vous répondre, et rien d'autre.">
+    <LegalPage title="Confidentialité" intro="Ce que le formulaire de contact collecte, comment RD-Solutions prospecte par e-mail, et comment exercer vos droits.">
       <section aria-labelledby="responsable">
         <h2 id="responsable">Responsable du traitement</h2>
         <p>
@@ -36,6 +36,42 @@ export default function Confidentialite() {
           Pour empêcher les envois répétés par des robots, l&apos;adresse IP de l&apos;expéditeur est comparée aux envois des dix
           dernières minutes. Elle n&apos;est gardée qu&apos;en mémoire, quelques minutes, et n&apos;est ni enregistrée ni associée à
           votre demande. Base légale : l&apos;intérêt légitime à protéger le formulaire contre les abus (article 6.1.f du RGPD).
+        </p>
+      </section>
+
+      <section aria-labelledby="prospection">
+        <h2 id="prospection">Prospection commerciale</h2>
+        <p>
+          {site.brand} contacte par e-mail des entreprises, artisans, commerçants et collectivités dont la présence en ligne
+          pourrait être améliorée, pour leur proposer une maquette de site internet.
+        </p>
+        <p>
+          Données utilisées : le nom de l&apos;établissement, son adresse e-mail professionnelle, son téléphone, son adresse, son
+          site internet et sa note Google. Elles proviennent uniquement de sources publiques : le site de l&apos;établissement,
+          Google Maps et l&apos;annuaire officiel des entreprises.
+        </p>
+        <p>
+          Base légale : l&apos;intérêt légitime de {site.brand} à présenter son activité à des professionnels, pour un message en
+          rapport avec leur métier (article 6.1.f du RGPD).
+        </p>
+        <ul>
+          <li>Jamais plus de deux messages par établissement.</li>
+          <li>Aucun pixel ni suivi d&apos;ouverture dans les e-mails.</li>
+          <li>Aucune revente des données.</li>
+        </ul>
+        <p>
+          Outils utilisés : les e-mails partent par la messagerie d&apos;OVH (France). La recherche s&apos;appuie sur Google
+          (Google Maps). La rédaction des messages est assistée par un outil d&apos;intelligence artificielle d&apos;Anthropic, une
+          société américaine (clauses contractuelles types de la Commission européenne).
+        </p>
+        <p>
+          Durée de conservation : trois ans après le dernier contact. Si vous refusez d&apos;être contacté, votre adresse est
+          conservée dans une liste d&apos;opposition, à cette seule fin.
+        </p>
+        <p>
+          Vous opposer : répondez simplement « stop » à notre message, ou écrivez à{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>. Votre demande est prise en compte sous 48 heures et vous ne serez
+          plus contacté.
         </p>
       </section>
 
