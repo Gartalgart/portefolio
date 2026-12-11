@@ -240,9 +240,9 @@ export const landings: Landing[] = [
     slug: "site-internet-mairie",
     kind: "metier",
     label: "Mairies et collectivités",
-    title: "Création de site internet pour mairie et collectivité",
+    title: "Création de site internet pour mairie et collectivité dans l'Oise",
     description:
-      "Site internet pour mairie, commune ou collectivité : démarches, horaires, actualités et comptes rendus faciles à trouver, sur un site accessible. Devis gratuit.",
+      "Site internet pour mairie ou collectivité, dans l'Oise et ailleurs : démarches, horaires, actualités et comptes rendus faciles à trouver, sur un site accessible. Devis gratuit.",
     h1: "Un site internet pour mairie, où chaque habitant trouve sa réponse.",
     intro:
       "Horaires de la mairie, ramassage des déchets, inscription à la cantine, compte rendu du conseil : les habitants viennent chercher une information précise. Le site la leur donne en deux gestes, sur téléphone comme sur ordinateur.",

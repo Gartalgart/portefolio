@@ -6,9 +6,9 @@ import "./globals.css";
 // Une seule famille pour les titres et le texte : la hiérarchie vient de la taille et de la graisse.
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
-const pageTitle = `${site.brand} — Création de sites internet pour artisans, commerces et collectivités`;
+const pageTitle = `${site.brand} — Création de site internet dans l'Oise (60)`;
 const description =
-  "RD-Solutions crée, référence et suit les sites internet des artisans, commerçants, TPE, associations et mairies. Hauts-de-France, Île-de-France et à distance.";
+  "Création de sites internet dans l'Oise pour artisans, commerces, TPE, associations et mairies. Basé à Blincourt, interventions en Hauts-de-France, Île-de-France et à distance. Devis gratuit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
